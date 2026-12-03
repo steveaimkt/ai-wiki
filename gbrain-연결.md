@@ -5,7 +5,7 @@
 ## 왜 gbrain 인가
 
 - 강사가 실제 업무에 쓰는 지식 저장소입니다
-- 윈도우 · 맥 모두 설치됩니다
+- 맥에서 설치를 확인했습니다 · 윈도우는 gbrain 설치 조건(macOS · Linux)에 아직 없어 막힐 수 있습니다
 - API 키 없이 씁니다 (`--pglite --no-embedding`)
 - 노트 모양(속성 · 지금 정리 · Timeline)을 그대로 읽습니다 · 한글 폴더 · 한글 type 도 됩니다
 - `[[링크]]` 로 이어진 노트를 백링크로 따라갑니다
@@ -44,7 +44,7 @@ gbrain init --pglite --no-embedding
 
 ## 2. 위키 넣기
 
-`ai-wiki` 폴더로 이동한 뒤 세 줄을 붙여 넣습니다.
+실습 폴더(수업에서는 바탕화면 `my-wiki`)로 이동한 뒤 세 줄을 붙여 넣습니다.
 
 ```
 gbrain config set link_resolution.global_basename true
@@ -58,7 +58,7 @@ gbrain extract links --source db
 
 ## 3. 클로드 코드에 연결
 
-`ai-wiki` 폴더에서 한 줄을 붙여 넣습니다.
+같은 실습 폴더에서 한 줄을 붙여 넣습니다.
 
 ```
 claude mcp add gbrain --scope project -- gbrain serve
@@ -69,14 +69,15 @@ claude mcp add gbrain --scope project -- gbrain serve
 
 ## 4. 새 노트 반영
 
-노트는 늘 `wiki/` 에 파일로 씁니다. 쓴 뒤 두 줄로 gbrain 에 다시 넣습니다.
+노트는 늘 `wiki/` 에 파일로 먼저 씁니다. 그다음 채팅창에서 클로드에게 넣어 달라고 합니다.
 
 ```
-gbrain import ./wiki --no-embed
-gbrain extract links --source db
+방금 wiki 에 쓴 노트를 gbrain 에 넣어 줘 · 파일 내용 그대로 넣고 링크도 다시 잡아 줘
 ```
 
-- 클로드에게 gbrain 으로 직접 노트를 쓰게 하지 않습니다 (`put_page` · `sync` 를 쓰지 않습니다) · 파일과 gbrain 내용이 어긋납니다
+- 클로드가 gbrain 도구(`put_pages`)로 파일 내용을 그대로 넣습니다
+- 클로드 코드가 gbrain 에 연결된 동안에는 터미널 `gbrain import` 가 「잠겨 있음」 으로 멈춥니다 · 그래서 2번 세 줄은 처음 한 번만 씁니다
+- gbrain 에만 쓰고 파일에 안 쓰면 옵시디언에서 보이지 않습니다 · 꼭 파일 먼저 씁니다
 - 노트 지우기는 이 수업에서 다루지 않습니다
 
 ## 자주 쓰는 기능
