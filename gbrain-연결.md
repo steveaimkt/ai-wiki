@@ -5,81 +5,44 @@
 ## 왜 gbrain 인가
 
 - 강사가 실제 업무에 쓰는 지식 저장소입니다
-- 맥에서 설치를 확인했습니다 · 윈도우는 gbrain 설치 조건(macOS · Linux)에 아직 없어 막힐 수 있습니다
+- 맥에서 설치를 확인했습니다 · 윈도우는 공식 지원 전이라 진단 스크립트로 먼저 확인하고 설치합니다 · 막히면 wiki 파일만으로 진행합니다
 - API 키 없이 씁니다 (`--pglite --no-embedding`)
 - 노트 모양(속성 · 지금 정리 · Timeline)을 그대로 읽습니다 · 한글 폴더 · 한글 type 도 됩니다
 - `[[링크]]` 로 이어진 노트를 백링크로 따라갑니다
 
-## 1. 설치 · 맥
+모든 단계는 안티그래비티의 Claude Code 확장 채팅창에서 합니다. 문장을 보내면 클로드가 명령을 실행하고, 나는 「허용」 만 누릅니다.
 
-터미널에서 한 줄씩 붙여 넣습니다.
+## 1. 설치
 
-```
-curl -fsSL https://bun.sh/install | bash
-```
-
-- 터미널을 닫고 새 터미널을 엽니다
+채팅창에 보냅니다.
 
 ```
-bun install -g github:garrytan/gbrain#stable
-gbrain init --pglite --no-embedding
+gbrain 을 설치해 줘. 맥이면 bun 을 설치하고 bun install -g github:garrytan/gbrain#stable 로 깔아 줘. 윈도우면 PowerShell 로 windows/check.ps1 을 먼저 실행해 결과 표를 보여 주고, 그다음 windows/install.ps1 -WithGbrain 을 실행해 줘. 끝나면 gbrain init --pglite --no-embedding 까지 하고 버전 표를 보여 줘.
 ```
 
-## 1. 설치 · 윈도우
-
-윈도우는 설치 중 오류가 나기 쉬워서 진단 스크립트와 설치 스크립트를 씁니다.
-
-① 먼저 진단합니다 · 읽기만 하고 아무것도 바꾸지 않습니다
-
-```
-powershell -ExecutionPolicy Bypass -File .\windows\check.ps1
-```
-
-- 칩 · AVX2 · 사용자 폴더 한글 · OneDrive · 실행 정책 · 도구 버전 · 디스크 · 접속을 표로 보여 줍니다
-- STOP 이 있으면 설치 전에 강사에게 알립니다
-
-② 빠진 것만 설치합니다 · 이미 있는 것은 건드리지 않습니다
-
-```
-powershell -ExecutionPolicy Bypass -File .\windows\install.ps1 -WithGbrain
-```
-
-- Git · Node · Claude Code · uv · bun · gbrain 순서로 없는 것만 설치합니다
-- 사용자 폴더 이름에 한글이나 띄어쓰기가 있으면 bun 을 `C:\bun` 에 설치합니다
-- 「이 앱이 디바이스를 변경하도록 허용하시겠어요?」 창이 뜨면 「예」를 누릅니다
-- 끝나면 안티그래비티(PowerShell)를 닫고 다시 엽니다
-
-③ gbrain 을 처음 준비합니다
-
-```
-gbrain init --pglite --no-embedding
-```
-
-- 실습 폴더를 받기 전이면 주소로 바로 부릅니다: `irm https://raw.githubusercontent.com/steveaimkt/ai-wiki/main/windows/check.ps1 | iex`
+- 맥은 bun → gbrain 순서로 설치합니다
+- 윈도우는 진단 스크립트(읽기만)로 먼저 확인한 뒤 빠진 것만 설치합니다 · 사용자 폴더 이름에 한글이나 띄어쓰기가 있으면 bun 을 `C:\bun` 에 설치합니다
+- 윈도우 「이 앱이 디바이스를 변경하도록 허용하시겠어요?」 창이 뜨면 「예」를 누릅니다
+- 설치가 끝나면 안티그래비티를 닫고 다시 엽니다
 
 ## 2. 위키 넣기
 
-실습 폴더(수업에서는 바탕화면 `my-wiki`)로 이동한 뒤 세 줄을 붙여 넣습니다.
+실습 폴더(수업에서는 바탕화면 `my-wiki`)를 연 채로 채팅창에 보냅니다.
 
 ```
-gbrain config set link_resolution.global_basename true
-gbrain import ./wiki --no-embed
-gbrain extract links --source db
+gbrain 에 wiki 폴더를 넣어 줘. gbrain config set link_resolution.global_basename true 를 처음 한 번 하고, gbrain import ./wiki --no-embed 와 gbrain extract links --source db 를 차례로 실행해 줘. 윈도우면 .\wiki 로 써 줘.
 ```
 
-- 윈도우는 둘째 줄을 `gbrain import .\wiki --no-embed` 로 씁니다
-- 첫 줄은 처음 한 번만 합니다 · `[[러닝허브]]` 처럼 이름만 쓴 링크를 찾게 합니다
-- 셋째 줄이 있어야 백링크가 잡힙니다
+- 첫 설정은 `[[러닝허브]]` 처럼 이름만 쓴 링크를 찾게 합니다
+- 마지막 단계가 있어야 백링크가 잡힙니다
 
 ## 3. 클로드 코드에 연결
 
-같은 실습 폴더에서 한 줄을 붙여 넣습니다.
-
 ```
-claude mcp add gbrain --scope project -- gbrain serve
+이 폴더에 gbrain 을 연결해 줘. claude mcp add gbrain --scope project -- gbrain serve 를 실행해 줘.
 ```
 
-- 클로드 코드를 다시 열고 `/mcp` 에서 gbrain 이 연결됐는지 봅니다
+- 새 대화(New session)를 열고 `/mcp` 에서 gbrain 이 연결됐는지 봅니다
 - 처음 쓸 때 도구 사용 허락을 물으면 허락합니다
 
 ## 4. 새 노트 반영
@@ -91,7 +54,7 @@ claude mcp add gbrain --scope project -- gbrain serve
 ```
 
 - 클로드가 gbrain 도구(`put_pages`)로 파일 내용을 그대로 넣습니다
-- 클로드 코드가 gbrain 에 연결된 동안에는 터미널 `gbrain import` 가 「잠겨 있음」 으로 멈춥니다 · 그래서 2번 세 줄은 처음 한 번만 씁니다
+- 클로드 코드가 gbrain 에 연결된 동안에는 `gbrain import` 가 「잠겨 있음」 으로 멈춥니다 · 그래서 2번은 처음 한 번만 합니다
 - gbrain 에만 쓰고 파일에 안 쓰면 옵시디언에서 보이지 않습니다 · 꼭 파일 먼저 씁니다
 - 노트 지우기는 이 수업에서 다루지 않습니다
 
@@ -125,9 +88,12 @@ claude mcp add gbrain --scope project -- gbrain serve
 
 ## 막히면
 
-- `bun` · `gbrain` 을 찾을 수 없다고 나오면 터미널(PowerShell)을 새로 엽니다
-- 윈도우에서 스크립트 실행이 막히면 먼저 `Set-ExecutionPolicy -Scope Process Bypass` 를 붙여 넣고 다시 합니다
-- 윈도우에서 새 창을 열어도 `gbrain` 을 못 찾으면 `$env:USERPROFILE\.bun\bin\gbrain.exe` 로 직접 부릅니다
-- 윈도우에서 경로 오류가 나면 `gbrain config set database_path C:\gbrain\brain.pglite` 로 저장 위치를 짧은 경로로 바꿉니다
-- 백링크가 비어 있으면 `gbrain extract links --source db` 를 다시 합니다
-- 새 노트가 안 보이면 「4. 새 노트 반영」 두 줄을 다시 합니다
+막히면 채팅창에 그대로 말합니다.
+
+- `bun` · `gbrain` 을 찾을 수 없다고 나오면 안티그래비티를 닫고 다시 연 뒤 «다시 확인해 줘» 를 보냅니다
+- 윈도우에서 스크립트 실행이 막히면 «이 창에서만 실행 정책을 풀고 다시 해 줘» 를 보냅니다
+- 윈도우에서 `gbrain` 을 못 찾으면 «bun 폴더의 gbrain.exe 를 직접 불러 줘» 를 보냅니다
+- 윈도우에서 경로 오류가 나면 «gbrain 저장 위치를 C:\gbrain 으로 바꿔 줘» 를 보냅니다
+- 백링크가 비어 있으면 «gbrain extract links --source db 를 다시 실행해 줘» 를 보냅니다
+- 새 노트가 안 보이면 「4. 새 노트 반영」 문장을 다시 보냅니다
+- 그래도 안 되면 gbrain 은 건너뛰고 wiki 파일만으로 진행합니다
