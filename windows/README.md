@@ -8,8 +8,8 @@
 ## 실습 폴더를 받은 뒤 (채팅창: «windows 진단 스크립트를 실행해 줘»)
 
 ```
-powershell -ExecutionPolicy Bypass -File .\windows\check.ps1
-powershell -ExecutionPolicy Bypass -File .\windows\install.ps1 -WithGbrain
+powershell -ExecutionPolicy Bypass -Command "iex (Get-Content -Raw -Encoding UTF8 .\windows\check.ps1)"
+powershell -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((Get-Content -Raw -Encoding UTF8 .\windows\install.ps1))) -WithGbrain"
 ```
 
 ## 실습 폴더를 받기 전

@@ -1,4 +1,4 @@
-﻿# ai-wiki 수업 · 윈도우 사전 진단 (읽기만 합니다 · 아무것도 설치하거나 바꾸지 않습니다)
+# ai-wiki 수업 · 윈도우 사전 진단 (읽기만 합니다 · 아무것도 설치하거나 바꾸지 않습니다)
 # 실행: powershell -ExecutionPolicy Bypass -File .\windows\check.ps1
 # 또는: irm https://raw.githubusercontent.com/steveaimkt/ai-wiki/main/windows/check.ps1 | iex
 

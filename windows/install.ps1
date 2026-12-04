@@ -1,4 +1,4 @@
-﻿# ai-wiki 수업 · 윈도우 설치 (빠진 것만 설치합니다 · 이미 있는 것은 건드리지 않습니다)
+# ai-wiki 수업 · 윈도우 설치 (빠진 것만 설치합니다 · 이미 있는 것은 건드리지 않습니다)
 # 실행: powershell -ExecutionPolicy Bypass -File .\windows\install.ps1
 #       gbrain 까지: powershell -ExecutionPolicy Bypass -File .\windows\install.ps1 -WithGbrain
 # 또는: & ([scriptblock]::Create((irm https://raw.githubusercontent.com/steveaimkt/ai-wiki/main/windows/install.ps1)))
