@@ -27,20 +27,35 @@ gbrain init --pglite --no-embedding
 
 ## 1. 설치 · 윈도우
 
-PowerShell 에서 한 줄씩 붙여 넣습니다.
+윈도우는 설치 중 오류가 나기 쉬워서 진단 스크립트와 설치 스크립트를 씁니다.
 
-- Git for Windows 가 먼저 있어야 합니다 (https://git-scm.com)
-
-```
-powershell -c "irm bun.sh/install.ps1 | iex"
-```
-
-- PowerShell 을 닫고 새 창을 엽니다
+① 먼저 진단합니다 · 읽기만 하고 아무것도 바꾸지 않습니다
 
 ```
-bun install -g github:garrytan/gbrain#stable
+powershell -ExecutionPolicy Bypass -File .\windows\check.ps1
+```
+
+- 칩 · AVX2 · 사용자 폴더 한글 · OneDrive · 실행 정책 · 도구 버전 · 디스크 · 접속을 표로 보여 줍니다
+- STOP 이 있으면 설치 전에 강사에게 알립니다
+
+② 빠진 것만 설치합니다 · 이미 있는 것은 건드리지 않습니다
+
+```
+powershell -ExecutionPolicy Bypass -File .\windows\install.ps1 -WithGbrain
+```
+
+- Git · Node · Claude Code · uv · bun · gbrain 순서로 없는 것만 설치합니다
+- 사용자 폴더 이름에 한글이나 띄어쓰기가 있으면 bun 을 `C:\bun` 에 설치합니다
+- 「이 앱이 디바이스를 변경하도록 허용하시겠어요?」 창이 뜨면 「예」를 누릅니다
+- 끝나면 안티그래비티(PowerShell)를 닫고 다시 엽니다
+
+③ gbrain 을 처음 준비합니다
+
+```
 gbrain init --pglite --no-embedding
 ```
+
+- 실습 폴더를 받기 전이면 주소로 바로 부릅니다: `irm https://raw.githubusercontent.com/steveaimkt/ai-wiki/main/windows/check.ps1 | iex`
 
 ## 2. 위키 넣기
 
